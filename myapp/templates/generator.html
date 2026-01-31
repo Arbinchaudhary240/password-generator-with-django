@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST" class="shadow-sm p-3 border rounded">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.as_p }}
+    </div>
+    <button type="submit" class="btn btn-link text-secondary">generate</button>
+</form>
+
+{% if Password %}
+    <h3 id="password-text" class="p-3 bg-light border rounded">Generated password</h3>
+    <p><strong>{{Password}}</strong></p>
+    <button onclick="copyPassword()" class="btn btn-outline-info btn-sm">Copy to Clipboard</button>
+{% endif %}
+<script>
+function copyPassword() {
+    const text = document.getElementById("password-text").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Password copied to clipboard!");
+}
+</script>
+</body>
+</html>
+
+
+
